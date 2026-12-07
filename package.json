@@ -217,7 +217,7 @@
   },
   "browser": "./dist/browser.js",
   "bin": {
-    "chaincss": "./dist/cli/index.js"
+    "chaincss": "dist/cli/index.js"
   },
   "files": [
     "dist"

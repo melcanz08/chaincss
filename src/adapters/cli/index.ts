@@ -6,7 +6,7 @@
 import { Command } from "commander";
 import { readFileSync, existsSync, writeFileSync } from "fs";
 import { fileURLToPath } from "url";
-import path from "path";
+import path, { dirname } from "path";
 import chalk from "chalk";
 
 import { buildCommand } from "./commands/build.js";
