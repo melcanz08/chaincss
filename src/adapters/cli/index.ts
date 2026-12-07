@@ -48,12 +48,19 @@ function findPackageJson(startDir: string): string {
   while (currentDir !== rootDir) {
     const packagePath = path.join(currentDir, "package.json");
     if (existsSync(packagePath)) {
-      return packagePath;
+      try {
+        const pkg = JSON.parse(readFileSync(packagePath, "utf8"));
+        if (pkg.version) {
+          return packagePath;
+        }
+      } catch {
+        // malformed package.json — keep walking
+      }
     }
     currentDir = path.dirname(currentDir);
   }
 
-  throw new Error("Could not locate project package.json boundaries upstream.");
+  throw new Error("Could not locate a package.json with a version field.");
 }
 
 /**
