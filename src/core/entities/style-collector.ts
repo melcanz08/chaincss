@@ -471,12 +471,18 @@ export class StyleCollector {
       }
 
       const skew = val(options.skew);
-      if (skew) parts.push(`skew(${skew})`);
+      if (skew !== undefined && skew !== "") {
+        parts.push(`skew(${typeof skew === "number" ? `${skew}deg` : skew})`);
+      }
 
       const skx = val(options.skewX);
       const sky = val(options.skewY);
-      if (skx !== undefined) parts.push(`skewX(${skx})`);
-      if (sky !== undefined) parts.push(`skewY(${sky})`);
+      if (skx !== undefined) {
+        parts.push(`skewX(${typeof skx === "number" ? `${skx}deg` : skx})`);
+      }
+      if (sky !== undefined) {
+        parts.push(`skewY(${typeof sky === "number" ? `${sky}deg` : sky})`);
+      }
 
       const origin = val(options.origin);
       if (origin) this.set("transformOrigin", origin as any);
@@ -493,7 +499,10 @@ export class StyleCollector {
     if (options.brightness !== undefined) parts.push(`brightness(${options.brightness})`);
     if (options.contrast !== undefined) parts.push(`contrast(${options.contrast})`);
     if (options.grayscale !== undefined) parts.push(`grayscale(${options.grayscale})`);
-    if (options.hueRotate) parts.push(`hue-rotate(${options.hueRotate})`);
+    if (options.hueRotate !== undefined) {
+      const hr = options.hueRotate;
+      parts.push(`hue-rotate(${typeof hr === "number" ? `${hr}deg` : hr})`);
+    }
     if (options.invert !== undefined) parts.push(`invert(${options.invert})`);
     if (options.filterOpacity !== undefined) parts.push(`opacity(${options.filterOpacity})`);
     if (options.saturate !== undefined) parts.push(`saturate(${options.saturate})`);
