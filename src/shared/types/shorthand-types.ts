@@ -242,11 +242,15 @@ export interface TransformOptions {
   scale?: Dynamic<number>;
   scaleX?: Dynamic<number>;
   scaleY?: Dynamic<number>;
-  rotate?: Dynamic<string>;
+  rotate?: Dynamic<string | number>;   // ← was string only
   skew?: Dynamic<string>;
   skewX?: Dynamic<string>;
   skewY?: Dynamic<string>;
   origin?: Dynamic<string>;
+  // Short aliases — match .box({ x, y }) ergonomics
+  x?: Dynamic<string | number>;        // ← NEW: alias for translateX
+  y?: Dynamic<string | number>;        // ← NEW: alias for translateY
+  z?: Dynamic<string | number>;        // ← NEW: alias for translateZ
 }
 
 // ----------------------------------------------------------------------------

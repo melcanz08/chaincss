@@ -128,7 +128,7 @@ width: 300px; border-radius: 8px;
 Individual transform properties are composed into a single `transform` declaration in the correct order.
 
 ```ts
-chain().box({ x: 10, y: 20, rotate: 45 })
+chain().transform({ x: 10, y: 20, rotate: 45 })
 ```
 
 ↓

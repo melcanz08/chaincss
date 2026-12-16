@@ -438,18 +438,49 @@ export class StyleCollector {
     if (options === undefined) return this;
     if (typeof options === "object") {
       const parts: string[] = [];
-      if (options.translate) parts.push(`translate(${px(options.translate)})`);
-      if (options.translateX !== undefined) parts.push(`translateX(${px(options.translateX)})`);
-      if (options.translateY !== undefined) parts.push(`translateY(${px(options.translateY)})`);
-      if (options.translateZ !== undefined) parts.push(`translateZ(${px(options.translateZ)})`);
-      if (options.scale !== undefined) parts.push(`scale(${options.scale})`);
-      if (options.scaleX !== undefined) parts.push(`scaleX(${options.scaleX})`);
-      if (options.scaleY !== undefined) parts.push(`scaleY(${options.scaleY})`);
-      if (options.rotate) parts.push(`rotate(${options.rotate})`);
-      if (options.skew) parts.push(`skew(${options.skew})`);
-      if (options.skewX !== undefined) parts.push(`skewX(${options.skewX})`);
-      if (options.skewY !== undefined) parts.push(`skewY(${options.skewY})`);
-      if (options.origin) this.set("transformOrigin", options.origin as any);
+
+      // Resolve Dynamic<T> — functions are not supported here yet, so treat
+      // them as unresolved (skip). Static values only until dynamic mode is fixed.
+      const val = (v: any) => (typeof v === "function" ? undefined : v);
+
+      const translate = val(options.translate);
+      if (translate) parts.push(`translate(${px(translate)})`);
+
+      // Resolve x/y aliases first, then translateX/Y
+      const tx = val(options.x) ?? val(options.translateX);
+      const ty = val(options.y) ?? val(options.translateY);
+      const tz = val(options.z) ?? val(options.translateZ);
+
+      if (tx !== undefined) parts.push(`translateX(${px(tx)})`);
+      if (ty !== undefined) parts.push(`translateY(${px(ty)})`);
+      if (tz !== undefined) parts.push(`translateZ(${px(tz)})`);
+
+      const scale = val(options.scale);
+      if (scale !== undefined) parts.push(`scale(${scale})`);
+
+      const sx = val(options.scaleX);
+      const sy = val(options.scaleY);
+      if (sx !== undefined) parts.push(`scaleX(${sx})`);
+      if (sy !== undefined) parts.push(`scaleY(${sy})`);
+
+      // Normalize rotate: numbers become deg
+      const rotate = val(options.rotate);
+      if (rotate !== undefined && rotate !== "") {
+        const r = typeof rotate === "number" ? `${rotate}deg` : rotate;
+        parts.push(`rotate(${r})`);
+      }
+
+      const skew = val(options.skew);
+      if (skew) parts.push(`skew(${skew})`);
+
+      const skx = val(options.skewX);
+      const sky = val(options.skewY);
+      if (skx !== undefined) parts.push(`skewX(${skx})`);
+      if (sky !== undefined) parts.push(`skewY(${sky})`);
+
+      const origin = val(options.origin);
+      if (origin) this.set("transformOrigin", origin as any);
+
       if (parts.length > 0) this.set("transform", parts.join(" "));
     }
     return this;
